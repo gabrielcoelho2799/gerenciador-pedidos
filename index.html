@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Comanda – Gerenciador de Pedidos</title>
+
+  <!-- Estilos separados em style.css -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="comanda">
+
+    <header class="cabecalho">
+      <h1>Comanda</h1>
+      <p>Anote os pedidos, filtre por categoria e marque o que já foi entregue.</p>
+    </header>
+
+    <!-- FORMULÁRIO: o evento "submit" dispara ao clicar no botão OU ao apertar Enter -->
+    <form id="form-item" class="form-item" autocomplete="off">
+      <div class="campo campo-nome">
+        <label for="nome-item">Item</label>
+        <input type="text" id="nome-item" placeholder="Ex.: X-Burger" maxlength="40">
+      </div>
+
+      <div class="campo">
+        <label for="categoria-item">Categoria</label>
+        <select id="categoria-item">
+          <option value="Lanche">Lanche</option>
+          <option value="Bebida">Bebida</option>
+          <option value="Sobremesa">Sobremesa</option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-adicionar">Adicionar</button>
+    </form>
+
+    <!-- Mensagem de erro (aparece só quando o campo está vazio) -->
+    <p id="mensagem-erro" class="mensagem-erro" role="alert" hidden>Digite o nome do item antes de adicionar.</p>
+
+    <!-- FILTROS -->
+    <section class="filtros" aria-label="Filtros">
+      <div class="grupo-filtro" id="filtros-categoria" role="group" aria-label="Filtrar por categoria">
+        <!-- data-categoria guarda o valor que o JavaScript vai ler -->
+        <button type="button" class="filtro ativo" data-categoria="Todos">Todos</button>
+        <button type="button" class="filtro" data-categoria="Lanche">Lanche</button>
+        <button type="button" class="filtro" data-categoria="Bebida">Bebida</button>
+        <button type="button" class="filtro" data-categoria="Sobremesa">Sobremesa</button>
+      </div>
+
+      <div class="grupo-filtro" id="filtros-status" role="group" aria-label="Filtrar por status">
+        <button type="button" class="filtro ativo" data-status="Todos">Todos os status</button>
+        <button type="button" class="filtro" data-status="Pendente">Pendente</button>
+        <button type="button" class="filtro" data-status="Concluído">Concluído</button>
+      </div>
+    </section>
+
+    <!-- CONTADORES (preenchidos pelo JavaScript) -->
+    <p class="contadores" aria-live="polite">
+      <span>Total: <strong id="cont-total">0</strong></span>
+      <span>Pendentes: <strong id="cont-pendentes">0</strong></span>
+      <span>Concluídos: <strong id="cont-concluidos">0</strong></span>
+    </p>
+
+    <!-- LISTA: os <li> são criados pelo JavaScript -->
+    <ul id="lista" class="lista"></ul>
+
+    <p id="vazio" class="vazio" hidden></p>
+
+    <!-- AÇÕES EM LOTE -->
+    <div class="acoes">
+      <button type="button" id="btn-desfazer" class="btn-secundario">Desfazer último</button>
+      <button type="button" id="btn-limpar" class="btn-secundario">Limpar concluídos</button>
+    </div>
+
+  </main>
+
+  <!-- O script vem no final para que o HTML já exista quando ele rodar -->
+  <script src="script.js"></script>
+</body>
+</html>
